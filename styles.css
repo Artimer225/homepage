@@ -246,11 +246,17 @@ main {
         transform: rotate(15deg);
         height: 300px;
     }
+
+    .jessy-photo,
+    .lisa-photo {
+        height: auto;
+    }
 }
 
 @media (width < 640px) {
     .jessy-photo,
     .lisa-photo {
+        height: auto;
         width: 320px;
     }
     .about-inner {
@@ -279,8 +285,8 @@ main {
         max-width: 350px;
     }
 
-    .phone,
-    .email {
+    .phone .big-icon,
+    .email .big-icon {
         display: none;
     }
 }
