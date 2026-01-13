@@ -48,19 +48,16 @@ main {
 
 .about-inner {
     display: flex;
-    margin-top: 80px;
+    margin-top: 40px;
     justify-self: center;
     grid-column: 2;
+    max-width: 1000px;
 }
 
 .work-inner {
     display: flex;
     flex-direction: column;
     grid-column: 2;
-}
-
-.work-title {
-
 }
 
 .projects {
@@ -116,14 +113,14 @@ main {
 }
 
 .jessy-photo {
-    width: 450px;
-    box-shadow: var(--shadow-elevation);
+    height: 500px;
 }
 
-.lisa-photo {
-    width: 350px;
+.jessy-photo,
+.lisa-photo{
     box-shadow: var(--shadow-elevation);
-    transform: rotate(30deg);
+    object-fit: cover;
+    height: 500px;
 }
 
 .about-content {
@@ -149,7 +146,7 @@ main {
 
 .contact-inner {
     display: flex;
-    margin: 80px 0;
+    margin: 20px 0;
     grid-column: 2;
     justify-content: space-between;
 }
@@ -173,10 +170,117 @@ main {
     column-gap: 20px;
 }
 
-@media (width < 1024px) {
+.big-icon:hover,
+.icon:hover {
+    cursor: pointer;
+}
 
+@media (width <= 1024px) {
+    .about-container,
+    .work-container,
+    .contact-container {
+        display: grid;
+        grid-template-columns: 0.02fr 1fr 0.02fr;
+    }
+
+    .about-inner {
+        display: flex;
+        margin-top: 30px;
+        justify-self: center;
+        grid-column: 2;
+    }
+
+    .about-content {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        background-color: #F0EEE9;
+        margin: 20px 0;
+        padding: 20px;
+        font-size: 22px;
+        box-shadow: var(--shadow-elevation);
+    }
+
+    .projects {
+        display: grid;
+        grid-gap: 40px;
+        grid-template-columns: repeat(auto-fill, minmax(290px, 340px));
+        justify-content: center;
+    }
+
+    .project-logo {
+        display: grid;
+        background-color: red;
+        font-size: 32px;
+        min-height: 300px;
+        justify-items: center;
+        align-items: center;
+        text-align: center;
+    }
+
+    .project-info {
+        font-size: 25px;
+        background-color: #F0EEE9;
+        padding: 20px 20px 60px;
+    }
+
+    .contact-info {
+        max-width: 400px;
+    }
+
+    .contact-info,
+    .contact-text {
+        font-size: 22px;
+    }
+
+    .contact-inner {
+        display: flex;
+        margin: 20px 0;
+        grid-column: 2;
+        justify-content: normal;
+        column-gap: 50px;
+    }
+
+    .contact-img {
+        display: flex;
+        transform: rotate(15deg);
+        height: 300px;
+    }
 }
 
 @media (width < 640px) {
+    .jessy-photo,
+    .lisa-photo {
+        width: 320px;
+    }
+    .about-inner {
+        align-items: center;
+        flex-direction: column;
+    }
 
+    .about-content {
+        max-width: 250px;
+    }
+
+    .work-inner {
+        align-items: center;
+    }
+
+    .contact-inner {
+        align-items: center;
+        flex-direction: column;
+    }
+
+    .contact-img {
+        transform: none;
+    }
+
+    .contact-info {
+        max-width: 350px;
+    }
+
+    .phone,
+    .email {
+        display: none;
+    }
 }
